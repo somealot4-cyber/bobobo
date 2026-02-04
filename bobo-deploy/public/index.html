@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOBO THE BEAR — Herald of the Bear Market</title>
+<link href="https://fonts.googleapis.com/css2?family=Creepster&family=Press+Start+2P&family=Fira+Code:wght@400;700&family=Oswald:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+--blood:#c41e1e;--deep-blood:#8b0000;--void:#0a0a0a;--abyss:#050505;
+--coal:#111;--smoke:#1a1a1a;--ash:#2a2a2a;--ghost:#888;
+--green-cope:#00ff88;--amber:#ff9900;--white:#e8e8e8;
+}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{
+background:var(--abyss);color:var(--white);
+font-family:'Fira Code',monospace;overflow-x:hidden;
+cursor:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><text y='28' font-size='28'>🐻</text></svg>") 16 16, auto;
+}
+::selection{background:var(--blood);color:#fff}
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:var(--abyss)}
+::-webkit-scrollbar-thumb{background:var(--blood);border-radius:4px}
+
+/* HERO */
+.hero{
+min-height:100vh;display:flex;flex-direction:column;
+align-items:center;justify-content:center;position:relative;
+overflow-x:hidden;
+}
+.hero::before{
+content:'';position:absolute;inset:0;
+background:
+  radial-gradient(ellipse at 50% 0%, rgba(196,30,30,0.15) 0%, transparent 60%),
+  radial-gradient(ellipse at 50% 100%, rgba(139,0,0,0.1) 0%, transparent 50%),
+  var(--abyss);
+z-index:0;
+}
+.hero::after{
+content:'';position:absolute;inset:0;
+background:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+z-index:1;pointer-events:none;
+}
+
+.hero-content{position:relative;z-index:2;text-align:center;display:flex;flex-direction:column;align-items:center;padding:0 1rem}
+
+.bobo-frame{
+position:relative;display:inline-block;margin-bottom:2rem;
+}
+.bobo-frame::before{
+content:'';position:absolute;inset:-12px;
+border:2px solid var(--blood);border-radius:50%;
+animation:pulse-ring 2s ease-in-out infinite;
+}
+.bobo-frame::after{
+content:'';position:absolute;inset:-24px;
+border:1px solid rgba(196,30,30,0.3);border-radius:50%;
+animation:pulse-ring 2s ease-in-out infinite 0.5s;
+}
+@keyframes pulse-ring{
+0%,100%{transform:scale(1);opacity:1}
+50%{transform:scale(1.05);opacity:0.5}
+}
+
+.bobo-img{
+width:220px;height:220px;border-radius:50%;
+object-fit:cover;
+border:4px solid var(--blood);
+box-shadow:0 0 60px rgba(196,30,30,0.4),0 0 120px rgba(139,0,0,0.2);
+animation:float 4s ease-in-out infinite;
+}
+@keyframes float{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-12px)}
+}
+
+.title{
+font-family:'Creepster',cursive;font-size:clamp(3rem,10vw,7rem);
+color:var(--blood);letter-spacing:0.05em;
+text-shadow:0 0 40px rgba(196,30,30,0.6),0 0 80px rgba(196,30,30,0.3),
+0 4px 0 var(--deep-blood);
+animation:title-glow 3s ease-in-out infinite alternate;
+line-height:1;margin-bottom:0.5rem;
+}
+@keyframes title-glow{
+0%{text-shadow:0 0 40px rgba(196,30,30,0.6),0 0 80px rgba(196,30,30,0.3),0 4px 0 var(--deep-blood)}
+100%{text-shadow:0 0 60px rgba(196,30,30,0.8),0 0 120px rgba(196,30,30,0.5),0 4px 0 var(--deep-blood)}
+}
+
+.subtitle{
+font-family:'Press Start 2P',monospace;font-size:clamp(0.55rem,1.5vw,0.75rem);
+color:var(--ghost);letter-spacing:0.3em;text-transform:uppercase;
+margin-bottom:2rem;
+}
+
+.tagline{
+font-family:'Oswald',sans-serif;font-size:clamp(1rem,3vw,1.5rem);
+color:var(--blood);opacity:0.8;font-weight:400;
+letter-spacing:0.1em;margin-bottom:0.5rem;
+}
+.tagline span{color:var(--green-cope);animation:blink 1s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+
+.ca-btn{
+display:inline-flex;align-items:center;gap:10px;
+margin-top:1.5rem;padding:12px 20px;
+background:linear-gradient(135deg,rgba(196,30,30,0.15),rgba(139,0,0,0.25));
+border:1px solid var(--blood);border-radius:10px;
+cursor:pointer;transition:all 0.3s ease;
+position:relative;overflow:hidden;
+}
+.ca-btn::before{
+content:'';position:absolute;inset:0;
+background:linear-gradient(90deg,transparent,rgba(196,30,30,0.1),transparent);
+transform:translateX(-100%);transition:transform 0.5s ease;
+}
+.ca-btn:hover{
+transform:translateY(-2px);
+border-color:#ff4444;
+box-shadow:0 8px 30px rgba(196,30,30,0.3);
+}
+.ca-btn:hover::before{transform:translateX(100%)}
+.ca-btn:active{transform:translateY(0)}
+.ca-label{
+font-family:'Press Start 2P',monospace;font-size:0.55rem;
+color:var(--blood);background:rgba(196,30,30,0.15);
+padding:4px 8px;border-radius:4px;letter-spacing:0.1em;
+}
+.ca-addr{
+font-family:'Fira Code',monospace;font-size:0.7rem;
+color:var(--ghost);letter-spacing:0.02em;
+transition:color 0.3s ease;
+}
+.ca-btn:hover .ca-addr{color:var(--white)}
+.ca-icon{
+font-size:0.9rem;transition:transform 0.3s ease;
+}
+.ca-btn:hover .ca-icon{transform:scale(1.2)}
+.ca-toast{
+font-family:'Press Start 2P',monospace;font-size:0.55rem;
+color:var(--green-cope);margin-top:0.75rem;
+opacity:0;transform:translateY(-5px);
+transition:all 0.3s ease;pointer-events:none;
+}
+
+.community-btn{
+display:inline-flex;align-items:center;gap:10px;
+margin-top:1rem;padding:12px 28px;
+background:linear-gradient(135deg,rgba(255,255,255,0.05),rgba(255,255,255,0.1));
+border:1px solid #444;border-radius:10px;
+cursor:pointer;transition:all 0.3s ease;
+text-decoration:none;position:relative;overflow:hidden;
+}
+.community-btn::before{
+content:'';position:absolute;inset:0;
+background:linear-gradient(90deg,transparent,rgba(255,255,255,0.05),transparent);
+transform:translateX(-100%);transition:transform 0.5s ease;
+}
+.community-btn:hover{
+transform:translateY(-2px);
+border-color:#fff;
+box-shadow:0 8px 30px rgba(255,255,255,0.1);
+background:linear-gradient(135deg,rgba(255,255,255,0.08),rgba(255,255,255,0.15));
+}
+.community-btn:hover::before{transform:translateX(100%)}
+.community-btn:active{transform:translateY(0)}
+.community-icon{
+font-size:1.1rem;color:#fff;font-weight:700;
+}
+.community-text{
+font-family:'Press Start 2P',monospace;font-size:0.65rem;
+color:var(--white);letter-spacing:0.15em;
+}
+
+.scroll-indicator{
+position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
+z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;
+}
+.scroll-indicator span{
+font-size:0.65rem;color:var(--ghost);letter-spacing:0.2em;
+text-transform:uppercase;font-family:'Press Start 2P',monospace;
+}
+.scroll-arrow{
+width:20px;height:20px;border-right:2px solid var(--blood);
+border-bottom:2px solid var(--blood);transform:rotate(45deg);
+animation:scroll-bounce 1.5s ease-in-out infinite;
+}
+@keyframes scroll-bounce{
+0%,100%{transform:rotate(45deg) translate(0,0);opacity:1}
+50%{transform:rotate(45deg) translate(5px,5px);opacity:0.5}
+}
+
+/* TICKER */
+.ticker-wrap{
+width:100%;overflow:hidden;
+background:linear-gradient(90deg,var(--deep-blood),var(--blood),var(--deep-blood));
+padding:10px 0;position:relative;z-index:10;
+border-top:1px solid rgba(255,255,255,0.1);
+border-bottom:1px solid rgba(255,255,255,0.1);
+}
+.ticker{
+display:flex;width:max-content;
+animation:scroll-ticker 30s linear infinite;
+}
+@keyframes scroll-ticker{
+0%{transform:translateX(0)}
+100%{transform:translateX(-50%)}
+}
+.ticker-item{
+white-space:nowrap;padding:0 3rem;
+font-family:'Press Start 2P',monospace;font-size:0.6rem;
+color:#fff;display:flex;align-items:center;gap:8px;
+}
+.ticker-item .red{color:#ff4444}
+.ticker-item .arrow{font-size:0.8rem}
+
+/* SECTIONS */
+section{padding:5rem 1.5rem;max-width:1000px;margin:0 auto;position:relative}
+.section-title{
+font-family:'Creepster',cursive;font-size:clamp(2rem,5vw,3.5rem);
+color:var(--blood);text-align:center;margin-bottom:1rem;
+text-shadow:0 0 30px rgba(196,30,30,0.4);
+}
+.section-sub{
+text-align:center;color:var(--ghost);font-size:0.8rem;
+margin-bottom:3rem;letter-spacing:0.1em;
+}
+
+/* PROPHECY */
+.prophecy-grid{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:1.5rem;
+}
+.prophecy-card{
+background:linear-gradient(135deg,var(--coal),var(--smoke));
+border:1px solid var(--ash);border-radius:12px;padding:2rem;
+position:relative;overflow:hidden;transition:all 0.4s ease;
+}
+.prophecy-card::before{
+content:'';position:absolute;top:0;left:0;right:0;height:2px;
+background:linear-gradient(90deg,transparent,var(--blood),transparent);
+transform:scaleX(0);transition:transform 0.4s ease;
+}
+.prophecy-card:hover{
+transform:translateY(-4px);border-color:var(--blood);
+box-shadow:0 20px 60px rgba(196,30,30,0.15);
+}
+.prophecy-card:hover::before{transform:scaleX(1)}
+.prophecy-icon{font-size:2.5rem;margin-bottom:1rem;display:block}
+.prophecy-card h3{
+font-family:'Oswald',sans-serif;font-size:1.2rem;
+color:var(--blood);margin-bottom:0.75rem;
+}
+.prophecy-card p{color:var(--ghost);font-size:0.8rem;line-height:1.7}
+
+/* PORTFOLIO DESTROYER */
+.destroyer{
+text-align:center;padding:4rem 2rem;
+background:linear-gradient(180deg,transparent,rgba(196,30,30,0.05),transparent);
+border-radius:20px;border:1px solid var(--ash);
+margin:2rem 0;
+}
+.destroyer-number{
+font-family:'Press Start 2P',monospace;
+font-size:clamp(2rem,8vw,5rem);color:var(--blood);
+text-shadow:0 0 40px rgba(196,30,30,0.5);
+margin:1.5rem 0;
+}
+.destroyer-label{color:var(--ghost);font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase}
+.destroyer-sub{
+color:var(--ghost);font-size:0.75rem;margin-top:1rem;
+font-style:italic;opacity:0.6;
+}
+
+/* WISDOM */
+.wisdom-list{display:flex;flex-direction:column;gap:1.5rem}
+.wisdom-item{
+display:flex;align-items:flex-start;gap:1.5rem;
+padding:1.5rem 2rem;
+background:var(--coal);border-left:3px solid var(--blood);
+border-radius:0 8px 8px 0;
+transition:all 0.3s ease;
+}
+.wisdom-item:hover{
+background:var(--smoke);
+border-left-color:#ff4444;
+transform:translateX(4px);
+}
+.wisdom-num{
+font-family:'Creepster',cursive;font-size:2rem;color:var(--blood);
+min-width:40px;text-align:center;line-height:1;
+}
+.wisdom-text{color:var(--ghost);font-size:0.85rem;line-height:1.8}
+.wisdom-text strong{color:var(--white)}
+
+/* STAGES */
+.stages{display:flex;flex-direction:column;gap:0}
+.stage{
+display:grid;grid-template-columns:60px 1fr;gap:1.5rem;
+padding:2rem 0;position:relative;
+}
+.stage:not(:last-child)::after{
+content:'';position:absolute;left:29px;top:60px;bottom:0;
+width:2px;background:linear-gradient(180deg,var(--blood),var(--ash));
+}
+.stage-dot{
+width:60px;height:60px;border-radius:50%;
+background:var(--coal);border:2px solid var(--blood);
+display:flex;align-items:center;justify-content:center;
+font-size:1.5rem;position:relative;z-index:2;
+box-shadow:0 0 20px rgba(196,30,30,0.2);
+}
+.stage-content h3{
+font-family:'Oswald',sans-serif;font-size:1.1rem;
+color:var(--blood);margin-bottom:0.5rem;
+}
+.stage-content p{color:var(--ghost);font-size:0.8rem;line-height:1.7}
+
+/* COPE STATION */
+.cope-box{
+text-align:center;padding:3rem 2rem;
+background:linear-gradient(135deg,var(--coal),var(--smoke));
+border:1px solid var(--ash);border-radius:16px;
+position:relative;overflow:hidden;
+}
+.cope-box::before{
+content:'';position:absolute;inset:0;
+background:repeating-linear-gradient(45deg,transparent,transparent 10px,rgba(196,30,30,0.02) 10px,rgba(196,30,30,0.02) 20px);
+}
+.cope-btn{
+display:inline-block;margin-top:2rem;
+padding:1rem 3rem;
+font-family:'Press Start 2P',monospace;font-size:0.7rem;
+color:#fff;background:var(--blood);border:none;
+border-radius:8px;cursor:pointer;position:relative;
+transition:all 0.3s ease;letter-spacing:0.1em;
+box-shadow:0 4px 20px rgba(196,30,30,0.3);
+}
+.cope-btn:hover{
+transform:translateY(-2px);
+box-shadow:0 8px 30px rgba(196,30,30,0.5);
+background:var(--deep-blood);
+}
+.cope-btn:active{transform:translateY(0)}
+
+.cope-response{
+margin-top:2rem;min-height:60px;
+font-family:'Fira Code',monospace;font-size:0.85rem;
+color:var(--blood);opacity:0;
+transition:opacity 0.5s ease;
+}
+.cope-response.show{opacity:1}
+
+/* FOOTER */
+footer{
+text-align:center;padding:3rem 1.5rem;
+border-top:1px solid var(--ash);
+}
+footer p{color:var(--ghost);font-size:0.65rem;letter-spacing:0.15em;line-height:2}
+footer .bear-ascii{
+font-size:0.55rem;color:var(--blood);opacity:0.4;
+white-space:pre;line-height:1.2;margin-bottom:2rem;
+font-family:'Fira Code',monospace;
+}
+
+/* CANDLE CHART */
+.candle-wrap{
+display:flex;align-items:flex-end;justify-content:center;
+gap:6px;height:200px;padding:2rem 0;margin:2rem 0;
+}
+.candle{
+width:12px;position:relative;display:flex;flex-direction:column;
+align-items:center;
+}
+.candle-wick{width:2px;background:var(--ghost);opacity:0.4}
+.candle-body{
+width:12px;border-radius:2px;
+animation:candle-fall 2s ease-out forwards;
+transform-origin:top;
+}
+.candle-body.red{background:var(--blood)}
+.candle-body.green{background:var(--green-cope)}
+@keyframes candle-fall{
+0%{transform:scaleY(0)}
+100%{transform:scaleY(1)}
+}
+
+/* RESPONSIVE */
+
+/* Tablet */
+@media(max-width:768px){
+section{padding:4rem 1.25rem}
+.prophecy-grid{grid-template-columns:1fr 1fr;gap:1rem}
+.prophecy-card{padding:1.5rem}
+.wisdom-item{padding:1.25rem 1.5rem;gap:1rem}
+.destroyer{padding:3rem 1.5rem}
+.cope-box{padding:2.5rem 1.5rem}
+.cope-btn{padding:0.85rem 2rem;font-size:0.6rem}
+.cope-response{font-size:0.75rem}
+.candle-wrap{gap:4px}
+.candle{width:10px}
+.candle-body{width:10px}
+.ticker-item{padding:0 2rem;font-size:0.5rem}
+.ca-btn{padding:10px 16px;gap:8px}
+.ca-addr{font-size:0.6rem}
+}
+
+/* Mobile */
+@media(max-width:600px){
+.hero{min-height:auto;padding:3rem 1rem 2rem}
+.bobo-img{width:150px;height:150px;border-width:3px}
+.bobo-frame::before{inset:-8px;border-width:1px}
+.bobo-frame::after{inset:-16px}
+.bobo-frame{margin-bottom:1.5rem}
+.title{margin-bottom:0.3rem}
+.subtitle{letter-spacing:0.15em;margin-bottom:1.25rem}
+.tagline{margin-bottom:1.5rem;letter-spacing:0.05em}
+section{padding:3rem 1rem}
+.section-sub{font-size:0.7rem;margin-bottom:2rem;letter-spacing:0.05em}
+
+/* CA Button - stack vertically on mobile */
+.ca-btn{
+  flex-direction:row;flex-wrap:wrap;justify-content:center;
+  padding:10px 14px;gap:6px;max-width:95vw;
+}
+.ca-addr{
+  font-size:0.5rem;word-break:break-all;
+  text-align:center;line-height:1.4;
+}
+.ca-label{font-size:0.45rem;padding:3px 6px}
+.ca-toast{font-size:0.45rem}
+.community-btn{padding:10px 20px}
+.community-text{font-size:0.55rem}
+
+/* Prophecy grid single column */
+.prophecy-grid{grid-template-columns:1fr;gap:1rem}
+.prophecy-card{padding:1.5rem}
+.prophecy-icon{font-size:2rem;margin-bottom:0.75rem}
+.prophecy-card h3{font-size:1.1rem}
+.prophecy-card p{font-size:0.75rem}
+
+/* Candle chart */
+.candle-wrap{gap:3px;height:150px;padding:1rem 0;margin:1rem 0;overflow-x:auto}
+.candle{width:8px}
+.candle-body{width:8px}
+
+/* Destroyer */
+.destroyer{padding:2.5rem 1rem;margin:1rem 0;border-radius:12px}
+.destroyer-label{font-size:0.55rem;letter-spacing:0.1em}
+.destroyer-sub{font-size:0.65rem}
+
+/* Wisdom */
+.wisdom-item{
+  flex-direction:column;gap:0.5rem;
+  padding:1.25rem 1rem;
+}
+.wisdom-num{min-width:unset;text-align:left}
+.wisdom-text{font-size:0.75rem;line-height:1.7}
+
+/* Stages */
+.stage{grid-template-columns:40px 1fr;gap:1rem;padding:1.5rem 0}
+.stage-dot{width:40px;height:40px;font-size:1rem}
+.stage:not(:last-child)::after{left:19px;top:50px}
+.stage-content h3{font-size:1rem}
+.stage-content p{font-size:0.75rem}
+
+/* Cope */
+.cope-box{padding:2rem 1rem;border-radius:12px}
+.cope-btn{padding:0.75rem 1.5rem;font-size:0.55rem}
+.cope-response{font-size:0.7rem;min-height:50px}
+
+/* Ticker */
+.ticker-item{padding:0 1.5rem;font-size:0.45rem}
+
+/* Footer */
+footer{padding:2rem 1rem}
+footer p{font-size:0.5rem;letter-spacing:0.1em}
+footer .bear-ascii{font-size:0.45rem;margin-bottom:1.5rem}
+
+/* Scroll indicator */
+.scroll-indicator{display:none}
+}
+
+/* Small mobile */
+@media(max-width:380px){
+.bobo-img{width:120px;height:120px}
+.bobo-frame::before{inset:-6px}
+.bobo-frame::after{inset:-12px}
+.ca-addr{font-size:0.42rem}
+.prophecy-card{padding:1.25rem}
+.wisdom-item{padding:1rem 0.75rem}
+.destroyer{padding:2rem 0.75rem}
+.cope-btn{padding:0.6rem 1rem;font-size:0.5rem}
+}
+
+/* Ensure touch targets are large enough */
+@media(hover:none){
+.prophecy-card:hover{transform:none;border-color:var(--ash);box-shadow:none}
+.prophecy-card:active{transform:translateY(-2px);border-color:var(--blood);box-shadow:0 10px 30px rgba(196,30,30,0.15)}
+.wisdom-item:hover{transform:none}
+.wisdom-item:active{transform:translateX(4px);background:var(--smoke);border-left-color:#ff4444}
+.ca-btn:hover{transform:none}
+.ca-btn:active{transform:scale(0.98);border-color:#ff4444;box-shadow:0 4px 15px rgba(196,30,30,0.3)}
+.community-btn:hover{transform:none}
+.community-btn:active{transform:scale(0.98);border-color:#fff;box-shadow:0 4px 15px rgba(255,255,255,0.1)}
+.cope-btn:hover{transform:none}
+.cope-btn:active{transform:scale(0.97);background:var(--deep-blood)}
+}
+
+/* ANIMATIONS ON SCROLL */
+.fade-in{opacity:0;transform:translateY(30px);transition:all 0.8s ease;animation:force-visible 0.01s 3s forwards}
+.fade-in.visible{opacity:1;transform:translateY(0);animation:none}
+@keyframes force-visible{to{opacity:1;transform:translateY(0)}}
+
+/* Image fallback */
+.bobo-img{display:block}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-content">
+<div class="bobo-frame">
+<img class="bobo-img" id="boboImg" src="data:image/jpeg;base64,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" alt="BOBO the Bear">
+</div>
+<h1 class="title">BOBO</h1>
+<p class="subtitle">Herald of the Bear Market</p>
+<p class="tagline">When the charts bleed red, BOBO feasts &nbsp;<span>▌</span></p>
+<button class="ca-btn" id="caBtn" onclick="copyCA()">
+<span class="ca-label">CA</span>
+<span class="ca-addr" id="caAddr">6gGwjGfbHPybWroeZEsq2m3hMEENrRJ9dwJkestfpump</span>
+<span class="ca-icon" id="caIcon">📋</span>
+</button>
+<p class="ca-toast" id="caToast">Copied to clipboard!</p>
+<a class="community-btn" href="https://x.com/i/communities/2019150370035872174" target="_blank" rel="noopener noreferrer">
+<span class="community-icon">𝕏</span>
+<span class="community-text">COMMUNITY</span>
+</a>
+</div>
+<div class="scroll-indicator">
+<span>scroll down</span>
+<div class="scroll-arrow"></div>
+</div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+<div class="ticker" id="ticker"></div>
+</div>
+
+<!-- THE PROPHECY -->
+<section>
+<h2 class="section-title fade-in">The Prophecy</h2>
+<p class="section-sub fade-in">Signs that BOBO walks among us</p>
+<div class="prophecy-grid">
+<div class="prophecy-card fade-in">
+<span class="prophecy-icon">📉</span>
+<h3>The Charts Weep</h3>
+<p>When every candle burns red and liquidations cascade like waterfalls, BOBO's presence grows stronger. He feeds on leveraged longs.</p>
+</div>
+<div class="prophecy-card fade-in">
+<span class="prophecy-icon">🎭</span>
+<h3>CT Goes Silent</h3>
+<p>The influencers stop posting. The "buy the dip" crowd vanishes. Only BOBO remains, staring at you with those sad, knowing eyes.</p>
+</div>
+<div class="prophecy-card fade-in">
+<span class="prophecy-icon">💀</span>
+<h3>Alts Get Decimated</h3>
+<p>Your favorite altcoin is down 97% from ATH. The Telegram group is dead. The dev "went to get milk." BOBO smiles.</p>
+</div>
+<div class="prophecy-card fade-in">
+<span class="prophecy-icon">🔮</span>
+<h3>FUD Fills The Air</h3>
+<p>Regulation rumors, exchange hacks, rug pulls daily. The fear index reads "Extreme Fear." BOBO has fully materialized.</p>
+</div>
+<div class="prophecy-card fade-in">
+<span class="prophecy-icon">📺</span>
+<h3>Media Declares Crypto Dead</h3>
+<p>For the 478th time, mainstream media publishes obituaries for Bitcoin. BOBO clips these articles and frames them.</p>
+</div>
+<div class="prophecy-card fade-in">
+<span class="prophecy-icon">🪦</span>
+<h3>Your Portfolio is a Graveyard</h3>
+<p>Every position is underwater. The "diamond hands" memes feel less funny now. BOBO has claimed another victim.</p>
+</div>
+</div>
+</section>
+
+<!-- CANDLE CHART - THE DESCENT -->
+<section>
+<h2 class="section-title fade-in">The Descent</h2>
+<p class="section-sub fade-in">A visual representation of hope dying</p>
+<div class="candle-wrap fade-in" id="candleChart"></div>
+</section>
+
+<!-- PORTFOLIO DESTROYER -->
+<section>
+<div class="destroyer fade-in">
+<p class="destroyer-label">Portfolios Destroyed by BOBO</p>
+<div class="destroyer-number" id="counter">0</div>
+<p class="destroyer-label">and counting...</p>
+<p class="destroyer-sub">"Your unrealized gains were never real" — BOBO</p>
+</div>
+</section>
+
+<!-- BOBO'S WISDOM -->
+<section>
+<h2 class="section-title fade-in">BOBO's Wisdom</h2>
+<p class="section-sub fade-in">Ancient bear truths, passed down through market cycles</p>
+<div class="wisdom-list">
+<div class="wisdom-item fade-in">
+<span class="wisdom-num">I</span>
+<p class="wisdom-text"><strong>"Buy the dip"</strong> is just a fancy way of saying <strong>"catch the falling knife."</strong> BOBO has seen a thousand dips that kept dipping.</p>
+</div>
+<div class="wisdom-item fade-in">
+<span class="wisdom-num">II</span>
+<p class="wisdom-text">The market can stay <strong>irrational</strong> longer than you can stay <strong>solvent.</strong> BOBO has infinite patience. Your margin account does not.</p>
+</div>
+<div class="wisdom-item fade-in">
+<span class="wisdom-num">III</span>
+<p class="wisdom-text">Every <strong>"this time it's different"</strong> ends the same way: with BOBO sitting on the throne of liquidated positions, wearing a crown of broken stop-losses.</p>
+</div>
+<div class="wisdom-item fade-in">
+<span class="wisdom-num">IV</span>
+<p class="wisdom-text">When your <strong>Uber driver</strong> starts giving you crypto tips, BOBO is already sharpening his claws. The top is in.</p>
+</div>
+<div class="wisdom-item fade-in">
+<span class="wisdom-num">V</span>
+<p class="wisdom-text">BOBO does not short the market. <strong>BOBO IS the market.</strong> He was here before the bulls, and he will remain after they flee.</p>
+</div>
+</div>
+</section>
+
+<!-- 5 STAGES OF BEAR MARKET -->
+<section>
+<h2 class="section-title fade-in">The 5 Stages of a Bear Market</h2>
+<p class="section-sub fade-in">The emotional journey BOBO guides you through</p>
+<div class="stages">
+<div class="stage fade-in">
+<div class="stage-dot">😤</div>
+<div class="stage-content">
+<h3>1. Denial</h3>
+<p>"It's just a healthy correction." "We've seen this before." "Diamond hands!" You refresh CoinGecko 47 times. The chart doesn't care.</p>
+</div>
+</div>
+<div class="stage fade-in">
+<div class="stage-dot">😡</div>
+<div class="stage-content">
+<h3>2. Anger</h3>
+<p>"This is market manipulation!" "Whales are dumping on us!" You write angry threads blaming everyone except your own 100x leverage.</p>
+</div>
+</div>
+<div class="stage fade-in">
+<div class="stage-dot">🤝</div>
+<div class="stage-content">
+<h3>3. Bargaining</h3>
+<p>"If BTC just goes back to 60k I'll sell everything, I promise." "God, if you make my portfolio green again I'll never use leverage." BOBO hears your prayers. BOBO is unmoved.</p>
+</div>
+</div>
+<div class="stage fade-in">
+<div class="stage-dot">😔</div>
+<div class="stage-content">
+<h3>4. Depression</h3>
+<p>You stop checking prices. You hide the Blockfolio app. Your partner asks why you're staring at the wall. You whisper: "I should have taken profit."</p>
+</div>
+</div>
+<div class="stage fade-in">
+<div class="stage-dot">🧘</div>
+<div class="stage-content">
+<h3>5. Acceptance</h3>
+<p>You sell the bottom. You update your LinkedIn to "Open to Work." You realize BOBO was trying to teach you a lesson all along. You are free.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- COPE STATION -->
+<section>
+<div class="cope-box fade-in">
+<h2 class="section-title" style="margin-bottom:0.5rem">The Cope Station</h2>
+<p class="section-sub" style="margin-bottom:0">For bulls who need comfort in these trying times</p>
+<button class="cope-btn" id="copeBtn">🐻 SEEK COPIUM 🐻</button>
+<div class="cope-response" id="copeResponse"></div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="bear-ascii">
+    ʕ •ᴥ•ʔ
+   /|    |\
+  (_|    |_)
+</div>
+<p>© BOBO THE BEAR — ETERNAL GUARDIAN OF THE BEAR MARKET</p>
+<p style="margin-top:8px;opacity:0.4">NOT FINANCIAL ADVICE • BOBO IS INEVITABLE • BEARS ALWAYS WIN EVENTUALLY</p>
+<p style="margin-top:8px;opacity:0.3">Made with 📉 and shattered dreams</p>
+</footer>
+
+<script>
+
+// COPY CONTRACT ADDRESS
+function copyCA(){
+  const ca = '6gGwjGfbHPybWroeZEsq2m3hMEENrRJ9dwJkestfpump';
+  navigator.clipboard.writeText(ca).then(()=>{
+    const toast = document.getElementById('caToast');
+    const icon = document.getElementById('caIcon');
+    icon.textContent = '✅';
+    toast.style.opacity = '1';
+    toast.style.transform = 'translateY(0)';
+    setTimeout(()=>{
+      toast.style.opacity = '0';
+      toast.style.transform = 'translateY(-5px)';
+      icon.textContent = '📋';
+    }, 2000);
+  }).catch(()=>{
+    // Fallback
+    const ta = document.createElement('textarea');
+    ta.value = ca;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    const toast = document.getElementById('caToast');
+    const icon = document.getElementById('caIcon');
+    icon.textContent = '✅';
+    toast.style.opacity = '1';
+    toast.style.transform = 'translateY(0)';
+    setTimeout(()=>{
+      toast.style.opacity = '0';
+      toast.style.transform = 'translateY(-5px)';
+      icon.textContent = '📋';
+    }, 2000);
+  });
+}
+
+// Set BOBO image
+
+// TICKER DATA
+const tickerItems = [
+  {sym:'BTC',val:'-14.2%'},{sym:'ETH',val:'-18.7%'},{sym:'SOL',val:'-31.4%'},
+  {sym:'DOGE',val:'-42.1%'},{sym:'SHIB',val:'-58.3%'},{sym:'AVAX',val:'-27.9%'},
+  {sym:'ADA',val:'-35.6%'},{sym:'DOT',val:'-44.2%'},{sym:'LINK',val:'-22.8%'},
+  {sym:'MATIC',val:'-39.1%'},{sym:'XRP',val:'-25.3%'},{sym:'UNI',val:'-47.6%'},
+  {sym:'ATOM',val:'-33.8%'},{sym:'FTM',val:'-61.2%'},{sym:'NEAR',val:'-52.7%'},
+  {sym:'HOPE',val:'-99.9%'},{sym:'COPE',val:'-100%'},{sym:'MOON',val:'DELISTED'},
+];
+const tickerEl = document.getElementById('ticker');
+let tickerHTML = '';
+for(let i=0;i<3;i++){
+  tickerItems.forEach(t=>{
+    tickerHTML += `<div class="ticker-item">${t.sym} <span class="red arrow">▼</span> <span class="red">${t.val}</span></div>`;
+  });
+}
+tickerEl.innerHTML = tickerHTML;
+
+// CANDLE CHART
+const chartEl = document.getElementById('candleChart');
+const candles = [
+  {w:30,b:60,c:'green'},{w:20,b:45,c:'green'},{w:25,b:70,c:'green'},
+  {w:15,b:80,c:'green'},{w:20,b:90,c:'green'},{w:35,b:100,c:'green'},
+  {w:10,b:50,c:'red'},{w:25,b:85,c:'green'},{w:30,b:95,c:'green'},
+  {w:20,b:60,c:'red'},{w:15,b:40,c:'red'},{w:30,b:70,c:'green'},
+  {w:20,b:45,c:'red'},{w:25,b:35,c:'red'},{w:10,b:55,c:'green'},
+  {w:20,b:40,c:'red'},{w:15,b:30,c:'red'},{w:25,b:25,c:'red'},
+  {w:10,b:35,c:'red'},{w:20,b:20,c:'red'},{w:15,b:15,c:'red'},
+  {w:25,b:18,c:'red'},{w:10,b:12,c:'red'},{w:20,b:10,c:'red'},
+  {w:15,b:8,c:'red'},{w:10,b:5,c:'red'},{w:5,b:3,c:'red'},
+];
+candles.forEach((c,i) => {
+  const el = document.createElement('div');
+  el.className = 'candle';
+  el.innerHTML = `<div class="candle-wick" style="height:${c.w}px"></div><div class="candle-body ${c.c}" style="height:${c.b}px;animation-delay:${i*0.07}s"></div>`;
+  chartEl.appendChild(el);
+});
+
+// COUNTER
+let count = 6847293;
+const counterEl = document.getElementById('counter');
+function updateCounter(){
+  count += Math.floor(Math.random()*7)+1;
+  counterEl.textContent = count.toLocaleString();
+  setTimeout(updateCounter, Math.random()*200+50);
+}
+counterEl.textContent = count.toLocaleString();
+updateCounter();
+
+// COPE BUTTON
+const copeResponses = [
+  '"It\'s just a correction bro" — Famous Last Words',
+  'BOBO has heard your plea. BOBO does not care.',
+  'Have you tried turning your portfolio off and on again?',
+  'Your copium levels are dangerously high. Seek immediate reality.',
+  '"We\'re still early" — someone down 85% on their investment',
+  'BOBO suggests you update your resume. Just in case.',
+  'The real gains were the lessons we learned along the way. JK, it was just losses.',
+  'Fun fact: BOBO has never lost a trade. He only shorts your hopes.',
+  'Error 404: Portfolio Not Found',
+  'BOBO appreciates your sacrifice to the bear gods.',
+  '"This is good for Bitcoin" — narrator: it was not good for Bitcoin',
+  'Have you considered that maybe money was just a social construct all along?',
+  'BOBO recommends the McDonald\'s career page. The ice cream machine needs you.',
+  'Plot twist: your "generational wealth" became generational debt.',
+  'The bottom is in! Just kidding. BOBO always finds a new bottom.',
+  'Your bags are so heavy they registered on the Richter scale.',
+  'Remember: it\'s not a loss until you sell. It\'s a "learning experience."',
+];
+const copeBtn = document.getElementById('copeBtn');
+const copeRes = document.getElementById('copeResponse');
+copeBtn.addEventListener('click',()=>{
+  copeRes.classList.remove('show');
+  setTimeout(()=>{
+    copeRes.textContent = copeResponses[Math.floor(Math.random()*copeResponses.length)];
+    copeRes.classList.add('show');
+  },200);
+});
+
+// SCROLL FADE-IN with fallback
+const fadeEls = document.querySelectorAll('.fade-in');
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  },{threshold:0.05, rootMargin:'0px 0px 50px 0px'});
+  fadeEls.forEach(el=>observer.observe(el));
+  // Fallback: if elements still hidden after 2s, force show
+  setTimeout(()=>{
+    fadeEls.forEach(el=>{
+      if(!el.classList.contains('visible')) el.classList.add('visible');
+    });
+  }, 2000);
+} else {
+  // No IntersectionObserver support — show everything immediately
+  fadeEls.forEach(el=>el.classList.add('visible'));
+}
+
+</script>
+</body>
+</html>
